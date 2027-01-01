@@ -1,0 +1,612 @@
+<!doctype html>
+<!--
+  스마트리빙텔 한국어 안내 홈페이지 (정적 페이지 · 외부 라이브러리와 외부 요청 없음)
+  색감과 에디토리얼 레이아웃 감성은 8B의 MIT 라이선스 템플릿에서 영감을 얻어 새로 작성했습니다.
+  Free website template by 8B: https://8b.com/templates/ostro/
+  Source: https://github.com/8bsite/boutique-hotel-website-template
+  Copyright (c) 2026 8B (https://8b.com/). MIT License: free for any use; the only condition is to keep this notice.
+-->
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3efea">
+<title>스마트리빙텔</title>
+<meta name="description" content="영주 하망동 스마트리빙텔(영주 고시원·고시텔). 본관 33실·별관 11실, 모두 44실. 본관은 각 방의 간단한 싱크대·하이라이트로 방 안에서 간단한 조리가 되고 공용 주방은 없습니다. 별관은 객실 내 취사가 안 되며 공용 주방과 다용도실에서 요리하고 식사합니다. 월 이용료 20만~70만 원대, 실제 방 사진과 이용 안내, 전화 010-4175-7749.">
+<style>
+:root{
+  --paper:#f3efea;
+  --paper-2:#fbfaf7;
+  --ink:#191615;
+  --soft:#67625d;
+  --clay:#a3401a;
+  --line:rgba(25,22,21,.14);
+  --serif:"Hahmlet",Georgia,"Times New Roman",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --pad:clamp(20px,5vw,56px);
+  --sec:clamp(60px,9vw,116px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+body.no-scroll{overflow:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+section[id]{scroll-margin-top:68px}
+
+/* 상단 바 */
+.top{position:sticky;top:0;z-index:30;background:rgba(243,239,234,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top__in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.top__brand{display:inline-flex;align-items:center;min-height:44px;font-family:var(--serif);font-size:20px;font-weight:500;letter-spacing:.04em;text-decoration:none}
+.top__call{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:2px;background:var(--ink);color:var(--paper-2);font-size:14px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap}
+@media (hover:hover){.top__call:hover{background:#332e2c}}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border:1px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);font-family:var(--sans);font-size:16px;font-weight:600;line-height:1;letter-spacing:0;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .18s ease,color .18s ease,transform .08s ease}
+.btn:active{transform:translateY(1px)}
+.btn--solid{background:var(--ink);color:var(--paper-2)}
+.btn--clay{background:var(--clay);border-color:var(--clay);color:var(--paper-2)}
+.btn__num{font-weight:500;font-variant-numeric:tabular-nums;opacity:.88}
+@media (hover:hover){
+  .btn--solid:hover{background:#332e2c}
+  .btn--clay:hover{background:#873414}
+  .btn--line:hover{background:var(--ink);color:var(--paper-2)}
+}
+
+/* 첫 화면 */
+.hero{padding-top:clamp(22px,4vw,48px)}
+.hero__grid{display:grid;gap:clamp(26px,4vw,56px);align-items:center}
+.hero__title{font-family:var(--serif);font-weight:500;font-size:clamp(40px,12vw,96px);line-height:1.06;letter-spacing:-.02em}
+.hero__lede{margin-top:clamp(16px,2.4vw,24px);max-width:32ch;font-size:clamp(17px,1.9vw,20px);line-height:1.65}
+.hero__actions{display:grid;gap:10px;margin-top:clamp(24px,3vw,36px)}
+.hero__hours{margin-top:14px;font-size:14.5px;color:var(--soft)}
+.hero__fig{margin:0;background:var(--paper-2);padding:clamp(8px,1.4vw,14px);border-radius:2px;box-shadow:0 24px 60px rgba(163,64,26,.14),0 1px 3px rgba(25,22,21,.12)}
+.hero__fig img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 56%;border-radius:1px}
+@media (min-width:860px){
+  .hero__grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px)}
+  .hero__actions{grid-template-columns:auto auto;justify-content:start}
+  .hero__fig img{aspect-ratio:3/4}
+}
+.facts{display:grid;margin-top:clamp(32px,5vw,60px);border-top:1px solid var(--line)}
+.fact{display:grid;gap:2px;padding:16px 0;border-bottom:1px solid var(--line)}
+.fact dt{font-size:13px;letter-spacing:.04em;color:var(--soft)}
+.fact dd{display:grid;gap:1px}
+.fact strong{font-family:var(--serif);font-size:clamp(22px,2.6vw,28px);font-weight:500;line-height:1.3;letter-spacing:-.01em}
+.fact span{font-size:14.5px;color:var(--soft)}
+@media (min-width:760px){
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);padding-top:20px;border-bottom:1px solid var(--line)}
+  .fact{padding:0;border-bottom:0}
+}
+
+/* 공통 섹션 */
+.section{padding-top:var(--sec);padding-bottom:var(--sec)}
+.section--tint{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.head{display:grid;gap:14px;margin-bottom:clamp(28px,4.4vw,52px);max-width:720px}
+.h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,4.6vw,48px);line-height:1.22;letter-spacing:-.02em}
+.lede{color:var(--soft);font-size:clamp(16px,1.7vw,18px);max-width:56ch}
+
+/* 방 사진 */
+.shots{display:grid;gap:clamp(26px,4vw,34px)}
+.shot{display:grid;gap:12px;width:100%;padding:0;border:0;background:none;text-align:left;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.shot img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#e7e1d9;border-radius:2px;box-shadow:0 10px 28px rgba(25,22,21,.10);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.shot:hover img{transform:scale(1.015)}}
+.shot__cap{font-size:14.5px;line-height:1.55;color:var(--soft)}
+.shot__cap b{font-weight:600;color:var(--ink)}
+@media (min-width:820px){
+  .shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);align-items:start}
+  .shot:nth-child(2){margin-top:clamp(20px,3vw,44px)}
+}
+
+/* 본관·별관 비교 */
+.compare{display:grid;gap:clamp(14px,2.2vw,24px)}
+.compare__card{display:grid;gap:12px;align-content:start;padding:clamp(22px,3vw,34px);background:var(--paper);border:1px solid var(--line);border-radius:2px}
+.compare__name{display:flex;align-items:baseline;gap:10px;font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.4vw,34px);line-height:1.2;letter-spacing:-.02em}
+.compare__name span{font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--soft)}
+.compare dl{margin:0;border-top:1px solid var(--line)}
+.compare dl div{display:grid;grid-template-columns:94px minmax(0,1fr);gap:2px 14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.compare dl div:last-child{padding-bottom:0;border-bottom:0}
+.compare dt{font-size:13.5px;line-height:1.5;color:var(--soft)}
+.compare dd{font-size:16px;line-height:1.55}
+.compare dd b{font-weight:600}
+@media (min-width:760px){.compare{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 갤러리 묶음 */
+.gallery + .gallery{margin-top:clamp(44px,6vw,72px)}
+.gallery__head{display:grid;gap:6px;margin-bottom:clamp(16px,2.2vw,24px)}
+.gallery__name{display:flex;align-items:baseline;gap:10px;font-family:var(--serif);font-weight:500;font-size:clamp(24px,3vw,30px);line-height:1.3;letter-spacing:-.02em}
+.gallery__name span{font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--soft)}
+.gallery__desc{max-width:54ch;font-size:15.5px;line-height:1.6;color:var(--soft)}
+.gallery--main .shots img{aspect-ratio:4/3}
+@media (min-width:820px){
+  .gallery--main .shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);align-items:start}
+  .gallery--main .shot:nth-child(2){margin-top:0}
+}
+.gallery__sub{margin:clamp(30px,4vw,44px) 0 clamp(12px,1.6vw,18px);font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--soft)}
+.shots--alt .shot img{aspect-ratio:4/3}
+.shots--alt .shot--bath img{object-position:50% 38%}
+@media (min-width:820px){
+  .shots--alt{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
+  .shots--alt .shot:nth-child(2){margin-top:0}
+}
+
+/* 월 이용료 */
+.fees__big{display:grid;gap:6px}
+.fees__num{font-family:var(--serif);font-weight:500;font-size:clamp(32px,6vw,64px);line-height:1.15;letter-spacing:-.02em}
+.fees__sub{font-size:clamp(16px,1.8vw,19px);font-weight:600;color:var(--clay)}
+.rows{margin-top:clamp(22px,3vw,32px);border-top:1px solid var(--line)}
+.row{display:grid;gap:2px 28px;padding:15px 0;border-bottom:1px solid var(--line)}
+.row dt{font-size:14px;color:var(--soft);padding-top:2px}
+.row dd{font-size:16.5px;line-height:1.6}
+@media (min-width:760px){
+  .row{grid-template-columns:180px minmax(0,1fr)}
+  .row--stack{grid-template-columns:1fr}
+}
+.callout{display:grid;gap:16px;justify-items:start;margin-top:clamp(30px,4vw,48px);padding:clamp(22px,3vw,36px);background:var(--paper);border:1px solid var(--line);border-radius:2px}
+.callout p{font-size:16.5px;max-width:46ch}
+.callout .callout__hours{font-size:14px;color:var(--soft)}
+.callout .btn{max-width:100%}
+
+/* 방 안의 것들 */
+.split{display:grid;gap:clamp(24px,4vw,48px)}
+@media (min-width:860px){.split{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 18px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.list__k{font-size:14px;color:var(--soft)}
+.list__v{font-size:16.5px}
+.note{display:grid;gap:14px;padding:clamp(22px,3vw,32px);background:var(--paper-2);border:1px solid var(--line);border-radius:2px}
+.section--tint .note{background:var(--paper)}
+.note h3{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.3;letter-spacing:-.02em}
+.note p{font-size:16px}
+.note ul{list-style:none;margin:0;padding:0;display:grid}
+.note li{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--line)}
+.note li:last-child{padding-bottom:0}
+.note strong{font-size:16px;font-weight:600}
+.note span{font-size:15px;color:var(--soft);line-height:1.55}
+.packs{display:grid;gap:clamp(28px,4vw,48px)}
+.pack{display:grid;gap:10px;min-width:0;align-content:start}
+.pack__name{display:flex;align-items:baseline;gap:10px;font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.8vw,28px);line-height:1.3;letter-spacing:-.02em}
+.pack__name span{font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--soft)}
+.pack__note{font-size:15px;line-height:1.6;color:var(--soft)}
+@media (min-width:860px){.packs{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.4vw,48px)}}
+.note--wide{max-width:none;margin-top:clamp(28px,4vw,44px)}
+@media (min-width:760px){.note--wide ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
+
+/* 생활 수칙 */
+.rules{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rule{display:grid;grid-template-columns:42px minmax(0,1fr);gap:2px 12px;padding:clamp(20px,2.8vw,28px) 0;border-bottom:1px solid var(--line)}
+.rule__no{font-family:var(--serif);font-size:19px;line-height:1.55;color:var(--clay);font-variant-numeric:tabular-nums}
+.rule__title{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2.3vw,25px);line-height:1.35;letter-spacing:-.02em;margin-bottom:8px}
+.rule__en{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.01em;color:var(--soft);vertical-align:middle}
+.rule p{font-size:16px;line-height:1.65}
+.rule .en{margin-top:6px;font-size:14px;line-height:1.55;color:var(--soft)}
+
+/* 오시는 길·문의 */
+.contact__grid{display:grid;gap:clamp(26px,4vw,48px)}
+@media (min-width:860px){.contact__grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
+.contact .rows{margin-top:0}
+.tel{font-family:var(--serif);font-size:clamp(24px,3vw,30px);font-weight:500;letter-spacing:.01em;text-decoration:none;line-height:1.3}
+@media (hover:hover){.tel:hover{color:var(--clay)}}
+.ul{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+@media (hover:hover){.ul:hover{color:var(--clay)}}
+.contact__actions{display:grid;gap:12px}
+.contact__actions .btn{width:100%}
+.contact__hint{min-height:1.5em;margin-top:2px;font-size:14.5px;font-weight:500;color:var(--clay);-webkit-user-select:text;user-select:text}
+
+/* 꼬리말 */
+.foot{background:var(--ink);color:var(--paper-2);padding-top:clamp(44px,7vw,80px)}
+.foot__mark{font-family:var(--serif);font-weight:400;font-size:clamp(38px,13vw,146px);line-height:.95;letter-spacing:-.02em;white-space:nowrap}
+.foot__base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin-top:clamp(18px,3vw,30px);padding:18px 0 calc(clamp(22px,4vw,38px) + env(safe-area-inset-bottom));border-top:1px solid rgba(251,250,247,.22);font-size:13.5px;line-height:1.6;color:rgba(251,250,247,.74)}
+.foot__base a{color:rgba(251,250,247,.92);text-underline-offset:3px}
+
+/* 사진 크게 보기 */
+.lightbox{position:fixed;inset:0;z-index:100;display:grid;grid-template-rows:auto minmax(0,1fr);background:rgba(20,18,17,.95);color:var(--paper-2);padding-bottom:env(safe-area-inset-bottom)}
+.lightbox__bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(14px,4vw,32px)}
+.lightbox__cap{font-size:14px;line-height:1.45;color:rgba(251,250,247,.86)}
+.lightbox__close{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid rgba(251,250,247,.42);border-radius:2px;background:transparent;color:var(--paper-2);font-size:14px;font-weight:600;cursor:pointer}
+.lightbox__close:focus-visible{outline-color:var(--paper-2)}
+.lightbox__fig{display:grid;place-items:center;min-height:0;padding:4px clamp(12px,3vw,28px) 24px}
+.lightbox__fig img{max-width:100%;max-height:calc(100svh - 150px);width:auto;height:auto;border-radius:2px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.shot img{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="top__brand" href="#top">스마트리빙텔</a>
+    <a class="top__call" href="tel:010-4175-7749">전화 문의</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 첫 화면 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div>
+        <h1 class="hero__title" id="hero-title">스마트리빙텔</h1>
+        <p class="hero__lede">영주 하망동 번영로, 조용히 머무는 작은 집. 본관 33실과 별관 11실, 모두 44실의 방이 있습니다.</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="tel:010-4175-7749">전화로 문의하기 <span class="btn__num">010-4175-7749</span></a>
+          <a class="btn btn--line" href="#rooms">방 사진 보기</a>
+        </div>
+        <p class="hero__hours">관리실 전화·문자 오전 9시 ~ 오후 9시</p>
+      </div>
+      <figure class="hero__fig">
+        <img src="assets/room-2.jpg" alt="별관 작은 방 — 디지털 도어록이 달린 출입문과 창문, 높이조절 책상, 싱글 침대, 벽걸이 에어컨" width="854" height="1280">
+      </figure>
+    </div>
+    <div class="wrap">
+      <dl class="facts">
+        <div class="fact"><dt>규모</dt><dd><strong>44실</strong><span>본관 33실 · 별관 11실</span></dd></div>
+        <div class="fact"><dt>월 이용료</dt><dd><strong>20~70만 원대</strong><span>대부분 월 33~39만 원</span></dd></div>
+        <div class="fact"><dt>위치</dt><dd><strong>영주 하망동</strong><span>번영로 102번길 25-9</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 본관·별관 비교 -->
+  <section class="section section--tint" id="buildings" aria-labelledby="buildings-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="buildings-title">본관과 별관, 이렇게 다릅니다</h2>
+        <p class="lede">두 건물은 조리 방식이 다릅니다. 본관은 각 방에서 간단히 조리하고, 별관은 공용 주방과 다용도실에서 요리하고 식사합니다.</p>
+      </div>
+      <div class="compare">
+        <article class="compare__card" aria-labelledby="cmp-main">
+          <h3 class="compare__name" id="cmp-main">본관 <span>33실</span></h3>
+          <dl>
+            <div><dt>방 안 조리</dt><dd><b>가능</b> — 싱크대·하이라이트로 간단히</dd></div>
+            <div><dt>방 안에 있는 것</dt><dd>간단한 싱크대 · 하이라이트 · 손 씻는 세면대 · 에어컨</dd></div>
+            <div><dt>요리·식사 장소</dt><dd>각 방에서 간단히 · <b>공용 주방 없음</b></dd></div>
+          </dl>
+        </article>
+        <article class="compare__card" aria-labelledby="cmp-annex">
+          <h3 class="compare__name" id="cmp-annex">별관 <span>11실</span></h3>
+          <dl>
+            <div><dt>방 안 조리</dt><dd><b>불가</b> — 객실 내 취사 없음</dd></div>
+            <div><dt>방 안에 있는 것</dt><dd>침대 · 책상 · 서랍장 · 미니 냉장고 · 에어컨</dd></div>
+            <div><dt>요리·식사 장소</dt><dd><b>공용 주방 · 다용도실</b>에서 요리와 식사</dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 방 사진 -->
+  <section class="section" id="rooms" aria-labelledby="rooms-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="rooms-title">방 사진</h2>
+        <p class="lede">본관과 별관의 실제 방 모습을 건물별로 나누어 실었습니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+      </div>
+
+      <div class="gallery gallery--main" id="photos-main">
+        <div class="gallery__head">
+          <h3 class="gallery__name">본관 <span>33실</span></h3>
+          <p class="gallery__desc">각 방에 간단한 싱크대와 하이라이트, 손 씻는 세면대가 있어 방 안에서 간단한 조리가 됩니다. 공용 주방은 없습니다.</p>
+        </div>
+        <div class="shots">
+          <button class="shot" type="button" data-full="assets/main-room-1.jpg" data-cap="본관 방 전체 — 문 쪽에서 본 모습: 개별 화장실, 싱크대·하이라이트, 침대, 냉장고">
+            <img src="assets/main-room-1.jpg" alt="본관 방 전체 — 문 쪽에서 바라본 개별 화장실 입구, 간단한 싱크대와 하이라이트, 침대, 냉장고" width="966" height="725" loading="lazy">
+            <span class="shot__cap"><b>본관 방 전체</b> · 문 쪽에서 본 모습 — 개별 화장실, 싱크대·하이라이트, 침대, 냉장고</span>
+          </button>
+          <button class="shot" type="button" data-full="assets/main-kitchen.jpg" data-cap="본관 방의 간단한 싱크대와 하이라이트 — 손 씻는 세면대 겸용, 상부장과 옷장">
+            <img src="assets/main-kitchen.jpg" alt="본관 방의 싱크대와 하이라이트 — 흰색 세면대 겸용 싱크대, 위쪽 상부장, 왼쪽 옷장, 작은 창" width="966" height="725" loading="lazy">
+            <span class="shot__cap"><b>싱크대와 하이라이트</b> · 손 씻는 세면대 겸용, 상부장과 옷장</span>
+          </button>
+          <button class="shot" type="button" data-full="assets/main-room-2.jpg" data-cap="본관 방 — 싱크대·하이라이트 옆의 침대와 냉장고">
+            <img src="assets/main-room-2.jpg" alt="본관 방의 침대와 냉장고 — 벽쪽 간단한 싱크대와 하이라이트, 흰색 침대, LG 냉장고" width="966" height="725" loading="lazy">
+            <span class="shot__cap"><b>침대와 냉장고</b> · 싱크대·하이라이트 옆에 놓인 침대와 냉장고</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="gallery gallery--annex" id="photos-annex">
+        <div class="gallery__head">
+          <h3 class="gallery__name">별관 <span>11실</span></h3>
+          <p class="gallery__desc">방 안에는 취사 시설이 없고, 공용 주방과 다용도실에서 요리하고 식사합니다.</p>
+        </div>
+        <div class="shots">
+          <button class="shot" type="button" data-full="assets/room-1.jpg" data-cap="별관 작은 방 · 싱글 침대 · 벽걸이 에어컨 · 미니 냉장고 · 이동식 높이조절 책상">
+            <img src="assets/room-1.jpg" alt="별관 작은 방 안쪽 — 싱글 침대와 LG 벽걸이 에어컨, 미니 냉장고, 이동식 높이조절 책상, 그레이 톤 벽지" width="936" height="1280" loading="lazy">
+            <span class="shot__cap"><b>별관 · 침대 쪽에서 본 방</b> · 싱글 침대, LG 벽걸이 에어컨, 미니 냉장고, 이동식 높이조절 책상</span>
+          </button>
+          <button class="shot" type="button" data-full="assets/room-2.jpg" data-cap="별관 작은 방 · 디지털 도어록 · 창문 · 흰색 3단 서랍장 · 이동식 높이조절 책상">
+            <img src="assets/room-2.jpg" alt="별관 작은 방 출입문 쪽 — 디지털 도어록이 달린 문, 창문, 흰색 3단 서랍장, 이동식 높이조절 책상, 싱글 침대" width="854" height="1280" loading="lazy">
+            <span class="shot__cap"><b>별관 · 출입문 쪽에서 본 방</b> · 디지털 도어록, 창문, 흰색 3단 서랍장, 높이조절 책상</span>
+          </button>
+          <button class="shot" type="button" data-full="assets/bath.jpg" data-cap="별관 작은 방의 개별 화장실 — 변기 · 세면대 겸 샤워 · 소형 전기온수기">
+            <img src="assets/bath.jpg" alt="별관 작은 방의 개별 화장실 — 변기, 세면대 겸 샤워대, 소형 전기온수기" width="721" height="1280" loading="lazy">
+            <span class="shot__cap"><b>별관 · 개별 화장실</b> · 변기, 샤워 겸용 세면대, 소형 전기온수기</span>
+          </button>
+        </div>
+        <p class="gallery__sub">다른 호실</p>
+        <div class="shots shots--alt">
+          <button class="shot" type="button" data-full="assets/annex-alt-room-wide.jpg" data-cap="별관 · 다른 호실 — 방 전체: 싱글 침대, 흰색 서랍장, 미니 냉장고, 옷걸이 거치대, 커튼을 친 창문">
+            <img src="assets/annex-alt-room-wide.jpg" alt="별관 다른 호실의 방 전체 — 싱글 침대, 흰색 서랍장, 미니 냉장고, 옷걸이 거치대, 커튼을 친 창문, 밝은 장판" width="1280" height="960" loading="lazy">
+            <span class="shot__cap"><b>별관 · 다른 호실 — 방 전체</b> · 싱글 침대, 흰색 서랍장, 미니 냉장고, 창문</span>
+          </button>
+          <button class="shot" type="button" data-full="assets/annex-alt-room-fridge.jpg" data-cap="별관 · 다른 호실 — 서랍장·냉장고·창문: 흰색 서랍장, 미니 냉장고, 옷걸이 거치대, 커튼을 친 창문">
+            <img src="assets/annex-alt-room-fridge.jpg" alt="별관 다른 호실의 벽면 — 흰색 서랍장, 미니 냉장고, 옷걸이 거치대, 커튼을 친 창문, 침대 모서리" width="1280" height="960" loading="lazy">
+            <span class="shot__cap"><b>별관 · 다른 호실 — 서랍장·냉장고·창문</b> · 흰색 서랍장, 미니 냉장고, 옷걸이 거치대, 커튼을 친 창문</span>
+          </button>
+          <button class="shot" type="button" data-full="assets/annex-alt-door.jpg" data-cap="별관 · 다른 호실 — 출입문과 도어록: 디지털 도어록이 달린 출입문, 작은 창문, 흰색 선반 행거, 싱글 침대">
+            <img src="assets/annex-alt-door.jpg" alt="별관 다른 호실의 출입문 쪽 — 디지털 도어록이 달린 출입문, 작은 창문, 흰색 선반 행거, 싱글 침대" width="1280" height="960" loading="lazy">
+            <span class="shot__cap"><b>별관 · 다른 호실 — 출입문과 도어록</b> · 디지털 도어록이 달린 출입문, 작은 창문, 흰색 선반 행거</span>
+          </button>
+          <button class="shot shot--bath" type="button" data-full="assets/annex-alt-bath.jpg" data-cap="별관 · 다른 호실 — 개별 화장실: 변기, 샤워 겸 세면대, 거울, 3단 선반">
+            <img src="assets/annex-alt-bath.jpg" alt="별관 다른 호실의 개별 화장실 — 변기, 샤워 겸용 세면대, 거울, 3단 선반" width="960" height="1280" loading="lazy">
+            <span class="shot__cap"><b>별관 · 다른 호실 — 개별 화장실</b> · 변기, 샤워 겸 세면대, 거울, 3단 선반</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 월 이용료 -->
+  <section class="section section--tint" id="fees" aria-labelledby="fees-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="fees-title">월 이용료</h2>
+        <p class="lede">호실 타입에 따라 월 20만 원대부터 70만 원대까지 있습니다. 대부분의 방은 월 33만~39만 원 선입니다.</p>
+      </div>
+      <div class="fees__big">
+        <p class="fees__num">월 20만 ~ 70만 원대</p>
+        <p class="fees__sub">대부분의 방은 월 33만 ~ 39만 원</p>
+      </div>
+      <dl class="rows">
+        <div class="row"><dt>정확한 금액</dt><dd>호실과 남은 기간에 따라 다릅니다. 전화로 편하게 확인해 주세요.</dd></div>
+        <div class="row"><dt>입실 가능 여부</dt><dd>빈 방 상황은 수시로 바뀝니다. 전화 문의 시 바로 안내드립니다.</dd></div>
+        <div class="row"><dt>납부 안내</dt><dd>입금 계좌와 납부 방법은 전화 문의 후에 안내드립니다.</dd></div>
+      </dl>
+      <div class="callout">
+        <p>방을 보러 오시거나 입실을 문의하실 때는 아래 번호로 전화 주세요.</p>
+        <a class="btn btn--clay" href="tel:010-4175-7749">전화 걸기 <span class="btn__num">010-4175-7749</span></a>
+        <p class="callout__hours">관리실 운영 오전 9시 ~ 오후 9시 (전화·문자)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 방 안의 것들 -->
+  <section class="section" id="room-inside" aria-labelledby="inside-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="inside-title">방 안의 것들</h2>
+        <p class="lede">사진에서 확인되는 본관과 별관의 방 구성을 건물별로 나누어 적었습니다.</p>
+      </div>
+      <div class="packs">
+        <article class="pack" aria-labelledby="pack-main">
+          <h3 class="pack__name" id="pack-main">본관 <span>33실</span></h3>
+          <p class="pack__note">각 방에 간단한 싱크대와 하이라이트가 있어 방 안에서 간단한 조리가 됩니다. 공용 주방은 없습니다.</p>
+          <ul class="list">
+            <li><span class="list__k">조리</span><span class="list__v">각 방의 싱크대와 하이라이트로 간단한 조리 가능</span></li>
+            <li><span class="list__k">세면대</span><span class="list__v">손 씻는 세면대가 각 방에 있음 (싱크대와 함께)</span></li>
+            <li><span class="list__k">공용 주방</span><span class="list__v">없음</span></li>
+            <li><span class="list__k">화장실</span><span class="list__v">방마다 개별 화장실 — 샤워기, 세면대, 온수기</span></li>
+            <li><span class="list__k">침대</span><span class="list__v">침대 (아래에 수납 서랍)</span></li>
+            <li><span class="list__k">수납</span><span class="list__v">벽붙이 상부장, 옷장 선반</span></li>
+            <li><span class="list__k">냉장고</span><span class="list__v">방 안에 냉장고</span></li>
+            <li><span class="list__k">냉난방</span><span class="list__v">각 방에 에어컨</span></li>
+          </ul>
+        </article>
+        <article class="pack" aria-labelledby="pack-annex">
+          <h3 class="pack__name" id="pack-annex">별관 <span>11실</span></h3>
+          <p class="pack__note">방 안에서는 조리할 수 없고, 공용 주방과 다용도실에서 요리하고 식사합니다.</p>
+          <ul class="list">
+            <li><span class="list__k">조리</span><span class="list__v">방 안 조리 불가 — 공용 주방·다용도실 이용</span></li>
+            <li><span class="list__k">침대</span><span class="list__v">싱글 침대</span></li>
+            <li><span class="list__k">책상</span><span class="list__v">높이를 조절할 수 있는 이동식 책상</span></li>
+            <li><span class="list__k">수납</span><span class="list__v">흰색 3단 서랍장</span></li>
+            <li><span class="list__k">냉장고</span><span class="list__v">미니 냉장고</span></li>
+            <li><span class="list__k">냉난방</span><span class="list__v">LG 벽걸이 에어컨</span></li>
+            <li><span class="list__k">출입·채광</span><span class="list__v">디지털 도어록, 창문</span></li>
+            <li><span class="list__k">화장실</span><span class="list__v">방마다 따로 있는 개별 화장실 — 샤워 겸용 세면대, 소형 전기온수기</span></li>
+          </ul>
+        </article>
+      </div>
+      <aside class="note note--wide" aria-labelledby="shared-title">
+        <h3 id="shared-title">함께 쓰는 공간</h3>
+        <p>본관·별관 모두 방마다 개별 화장실이 있어 다른 방과 마주치지 않고 씻고 지낼 수 있습니다.</p>
+        <ul>
+          <li><strong>본관 — 공용 주방 없음</strong><span>조리는 각 방의 싱크대와 하이라이트에서 간단히 해 주세요.</span></li>
+          <li><strong>별관 — 공용 주방</strong><span>요리와 식사는 공용 주방에서 해 주세요.</span></li>
+          <li><strong>별관 — 다용도실</strong><span>개인 식사를 위한 공간입니다. 밤 9시 이후에는 사용을 자제해 주세요.</span></li>
+          <li><strong>세탁기</strong><span>오전 8시 ~ 오후 9시 사이에 이용해 주세요.</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 생활 수칙 -->
+  <section class="section section--tint" id="rules" aria-labelledby="rules-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="rules-title">함께 지키는 생활 수칙</h2>
+        <p class="lede">2027년 새해 입주자 안내문에 담긴 다섯 가지 약속입니다. 취사 안내는 본관과 별관에 맞게 나누어 적었습니다. 서로 편안히 지내기 위한 부탁이니 너그럽게 함께해 주세요.</p>
+      </div>
+      <ol class="rules">
+        <li class="rule">
+          <span class="rule__no" aria-hidden="true">01</span>
+          <div>
+            <h3 class="rule__title">소음 배려 <span class="rule__en">Quiet Hours</span></h3>
+            <p>밤 10시부터 아침 7시 사이에는 통화, 영상·음악 소리, 문 여닫는 소리를 낮춰 주세요.</p>
+            <p class="en" lang="en">Please keep noise (calls, media, doors) low during quiet hours (10:00 PM – 7:00 AM).</p>
+          </div>
+        </li>
+        <li class="rule">
+          <span class="rule__no" aria-hidden="true">02</span>
+          <div>
+            <h3 class="rule__title">실내 금연 <span class="rule__en">No Smoking</span></h3>
+            <p>객실과 건물 안(복도·계단·화장실·옥상 출입구 등)은 전 구역 금연입니다. 흡연은 지정된 실외 공간에서만 해 주세요.</p>
+            <p class="en" lang="en">Smoking is strictly prohibited indoors (rooms, hallways, stairs, restrooms). Please smoke only in designated outdoor areas.</p>
+          </div>
+        </li>
+        <li class="rule">
+          <span class="rule__no" aria-hidden="true">03</span>
+          <div>
+            <h3 class="rule__title">세탁기 이용 <span class="rule__en">Laundry</span></h3>
+            <p>늦은 밤과 이른 아침 소음을 줄이기 위해 세탁기는 오전 8시부터 오후 9시 사이에 이용해 주세요. 사용 후에는 바로 꺼내 다음 분을 배려해 주세요.</p>
+            <p class="en" lang="en">Please use the washing machines between 8:00 AM and 9:00 PM and promptly remove your laundry once finished.</p>
+          </div>
+        </li>
+        <li class="rule">
+          <span class="rule__no" aria-hidden="true">04</span>
+          <div>
+            <h3 class="rule__title">취사 안내 — 본관과 별관 <span class="rule__en">Cooking: Main &amp; Annex</span></h3>
+            <p><b>본관</b>은 각 방의 싱크대와 하이라이트에서 간단한 조리만 해 주세요. 버너·전열기구 등 추가 취사·난방 기구는 삼가 주세요.</p>
+            <p><b>별관</b>은 객실 안에서 조리할 수 없습니다. 공용 주방과 다용도실을 이용해 주세요.</p>
+            <p class="en" lang="en">Main building: simple cooking only on the sink and hotplate in your room; no extra burners or heating appliances. Annex: no cooking inside rooms — please use the shared kitchen and utility room.</p>
+          </div>
+        </li>
+        <li class="rule">
+          <span class="rule__no" aria-hidden="true">05</span>
+          <div>
+            <h3 class="rule__title">별관 공용 주방·다용도실 <span class="rule__en">Annex Shared Kitchen</span></h3>
+            <p>식사와 조리 후에는 설거지와 주변 정리를 바로 해 주시고, 음식물은 밀폐해 보관해 주세요. 공용 물품과 식재료는 서로 존중해 주세요.</p>
+            <p>다용도실은 개인 식사를 위한 공간입니다. 늦은 밤 소음을 줄이기 위해 밤 9시 이후에는 사용을 자제해 주세요.</p>
+            <p class="en" lang="en">The shared kitchen and utility room are for the annex. Please clean up and wash your dishes right after use, seal your food properly, and respect others' items. The utility room is for personal meals — please refrain from using it after 9:00 PM.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 오시는 길 · 문의 -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="contact-title">오시는 길과 문의</h2>
+        <p class="lede">방문 전에 전화로 자리와 시간을 알려 주시면 편하게 안내해 드립니다.</p>
+      </div>
+      <div class="contact__grid">
+        <dl class="rows">
+          <div class="row row--stack"><dt>주소</dt><dd>경상북도 영주시 번영로 102번길 25-9 (하망동)</dd></div>
+          <div class="row row--stack"><dt>전화</dt><dd><a class="tel" href="tel:010-4175-7749">010-4175-7749</a></dd></div>
+          <div class="row row--stack"><dt>관리실</dt><dd>매일 오전 9시 ~ 오후 9시 (전화·문자)</dd></div>
+          <div class="row row--stack"><dt>지도</dt><dd><a class="ul" href="https://map.naver.com/p/entry/place/36936168">네이버 지도에서 스마트리빙텔 보기</a></dd></div>
+        </dl>
+        <div class="contact__actions">
+          <a class="btn btn--solid" href="tel:010-4175-7749">전화 걸기 <span class="btn__num">010-4175-7749</span></a>
+          <a class="btn btn--line" href="https://map.naver.com/p/entry/place/36936168">네이버 지도 열기</a>
+          <button class="btn btn--line" type="button" id="copyAddr">주소 복사</button>
+          <p class="contact__hint" id="copyMsg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__mark" aria-hidden="true">스마트리빙텔</p>
+    <div class="foot__base">
+      <span>스마트리빙텔 · 영주 고시원·고시텔 · 영주시 번영로 102번길 25-9 (하망동) · 본관 33실, 별관 11실</span>
+      <span>전화 <a href="tel:010-4175-7749">010-4175-7749</a> (오전 9시 ~ 오후 9시)</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 사진 크게 보기 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+  <div class="lightbox__bar">
+    <p class="lightbox__cap" id="lbCap"></p>
+    <button class="lightbox__close" id="lbClose" type="button">닫기 <span aria-hidden="true">✕</span></button>
+  </div>
+  <figure class="lightbox__fig" id="lbFig">
+    <img id="lbImg" alt="">
+  </figure>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lbClose = document.getElementById('lbClose');
+  var lbFig = document.getElementById('lbFig');
+  var lastFocus = null;
+
+  function openShot(btn) {
+    var thumb = btn.querySelector('img');
+    lbImg.setAttribute('src', btn.getAttribute('data-full'));
+    lbImg.setAttribute('alt', thumb ? thumb.getAttribute('alt') : '');
+    lbCap.textContent = btn.getAttribute('data-cap') || '';
+    lastFocus = btn;
+    lightbox.hidden = false;
+    document.body.classList.add('no-scroll');
+    lbClose.focus();
+  }
+
+  function closeShot() {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    lbImg.removeAttribute('src');
+    document.body.classList.remove('no-scroll');
+    if (lastFocus) lastFocus.focus();
+  }
+
+  var shots = document.querySelectorAll('.shot');
+  for (var i = 0; i < shots.length; i++) {
+    (function (btn) {
+      btn.addEventListener('click', function () { openShot(btn); });
+    })(shots[i]);
+  }
+
+  lbClose.addEventListener('click', closeShot);
+  lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox || e.target === lbFig) closeShot();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !lightbox.hidden) closeShot();
+  });
+
+  var ADDRESS = '경상북도 영주시 번영로 102번길 25-9 (하망동)';
+  var copyBtn = document.getElementById('copyAddr');
+  var copyMsg = document.getElementById('copyMsg');
+  var msgTimer = 0;
+
+  function say(text) {
+    copyMsg.textContent = text;
+    if (msgTimer) clearTimeout(msgTimer);
+    msgTimer = setTimeout(function () { copyMsg.textContent = ''; }, 3200);
+  }
+
+  function legacyCopy() {
+    var area = document.createElement('textarea');
+    area.value = ADDRESS;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '-1000px';
+    document.body.appendChild(area);
+    area.select();
+    var done = false;
+    try { done = document.execCommand('copy'); } catch (err) { done = false; }
+    document.body.removeChild(area);
+    return done;
+  }
+
+  copyBtn.addEventListener('click', function () {
+    if (legacyCopy()) {
+      say('주소를 복사했습니다.');
+    } else {
+      say('주소: ' + ADDRESS);
+    }
+  });
+})();
+</script>
+</body>
+</html>
