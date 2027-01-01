@@ -62,16 +62,16 @@ section[id]{scroll-margin-top:68px}
 /* 첫 화면 */
 .hero{padding-top:clamp(22px,4vw,48px)}
 .hero__grid{display:grid;gap:clamp(26px,4vw,56px);align-items:center}
-.hero__title{font-family:var(--serif);font-weight:500;font-size:clamp(40px,12vw,96px);line-height:1.06;letter-spacing:-.02em}
+.hero__title{font-family:var(--serif);font-weight:500;font-size:clamp(36px,12vw,64px);line-height:1.06;letter-spacing:-.02em;white-space:nowrap;word-break:keep-all}
 .hero__lede{margin-top:clamp(16px,2.4vw,24px);max-width:32ch;font-size:clamp(17px,1.9vw,20px);line-height:1.65}
 .hero__actions{display:grid;gap:10px;margin-top:clamp(24px,3vw,36px)}
 .hero__hours{margin-top:14px;font-size:14.5px;color:var(--soft)}
 .hero__fig{margin:0;background:var(--paper-2);padding:clamp(8px,1.4vw,14px);border-radius:2px;box-shadow:0 24px 60px rgba(163,64,26,.14),0 1px 3px rgba(25,22,21,.12)}
-.hero__fig img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 56%;border-radius:1px}
+.hero__fig img{width:100%;height:auto;aspect-ratio:1078/1115;object-fit:contain;object-position:50% 50%;border-radius:1px}
 @media (min-width:860px){
   .hero__grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px)}
   .hero__actions{grid-template-columns:auto auto;justify-content:start}
-  .hero__fig img{aspect-ratio:3/4}
+  .hero__title{font-size:clamp(44px,7vw,80px)}
 }
 .facts{display:grid;margin-top:clamp(32px,5vw,60px);border-top:1px solid var(--line)}
 .fact{display:grid;gap:2px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -243,7 +243,7 @@ section[id]{scroll-margin-top:68px}
         <p class="hero__hours">관리실 전화·문자 오전 9시 ~ 오후 9시</p>
       </div>
       <figure class="hero__fig">
-        <img src="assets/room-2.jpg" alt="별관 작은 방 — 디지털 도어록이 달린 출입문과 창문, 높이조절 책상, 싱글 침대, 벽걸이 에어컨" width="854" height="1280">
+        <img src="assets/hero-main.jpg" alt="스마트리빙텔 본관 방 구성 — LG 냉장고와 수납장, 간이 싱크대와 하이라이트, 벽걸이 에어컨, 상단 수납장(네 장을 이어 붙인 사진)" width="1078" height="1115">
       </figure>
     </div>
     <div class="wrap">
